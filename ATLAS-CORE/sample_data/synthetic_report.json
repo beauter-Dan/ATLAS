@@ -1,0 +1,993 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-16T09:15:09.616186+00:00",
+  "disclaimer": "Findings are evidence-based. 'confirmed' status requires human-verified evidence; AI output is limited to inferences and hypotheses that cite evidence.",
+  "assessment": {
+    "id": "778d31c3-27ce-45e3-a83d-b800a034b2a6",
+    "name": "Synthetic baseline assessment",
+    "status": "active",
+    "environment": "staging"
+  },
+  "target": {
+    "id": "77b7d392-2863-460e-b64f-f5eb2b0b3b2d",
+    "name": "Synthetic Shop Ltd",
+    "base_domain": "example.test",
+    "authorization_reference": "SYNTH-AUTH-001",
+    "authorized_by": "Synthetic CISO"
+  },
+  "scope_rules": [
+    {
+      "rule_type": "include",
+      "match_type": "domain",
+      "value": "example.test"
+    },
+    {
+      "rule_type": "include",
+      "match_type": "wildcard",
+      "value": "*.example.test"
+    },
+    {
+      "rule_type": "exclude",
+      "match_type": "domain",
+      "value": "admin.example.test"
+    }
+  ],
+  "assets": [
+    {
+      "id": "906d7eb5-caa1-4167-84f3-d7fc716d51a6",
+      "asset_type": "domain",
+      "value": "example.test",
+      "scope_state": "authorized"
+    },
+    {
+      "id": "eeb04402-ae7a-4cad-b398-76674ebc4804",
+      "asset_type": "ip",
+      "value": "203.0.113.10",
+      "scope_state": "discovered"
+    },
+    {
+      "id": "ca76cb49-4a8e-4dc0-b1f0-82cb88494ce2",
+      "asset_type": "subdomain",
+      "value": "cdn.example.test",
+      "scope_state": "authorized"
+    },
+    {
+      "id": "6a27b8ab-fda8-4af2-a256-18d130bd5644",
+      "asset_type": "subdomain",
+      "value": "api.example.test",
+      "scope_state": "authorized"
+    },
+    {
+      "id": "40e44a55-9568-4034-b89b-cc2206f52232",
+      "asset_type": "subdomain",
+      "value": "admin.example.test",
+      "scope_state": "excluded"
+    },
+    {
+      "id": "387fa341-7d5c-4d78-a268-0b35c7ce9a20",
+      "asset_type": "third_party",
+      "value": "cdn.thirdparty.test",
+      "scope_state": "discovered"
+    },
+    {
+      "id": "5442d31a-0e0b-4654-b8b2-d96e0dd10ae6",
+      "asset_type": "application_server",
+      "value": "synthetic-shop-app",
+      "scope_state": "discovered"
+    }
+  ],
+  "technologies": [
+    {
+      "name": "nginx",
+      "version": "1.18.0",
+      "category": "web_server",
+      "confidence": "high",
+      "evidence_id": "9f61f0f9-8b22-486a-88fb-87fa726e8a2c"
+    },
+    {
+      "name": "Express",
+      "version": null,
+      "category": "framework",
+      "confidence": "high",
+      "evidence_id": "9f61f0f9-8b22-486a-88fb-87fa726e8a2c"
+    },
+    {
+      "name": "Python",
+      "version": null,
+      "category": "language",
+      "confidence": "high",
+      "evidence_id": "3f186e79-df28-4fdb-bd83-5fbfea583dcc"
+    },
+    {
+      "name": "FastAPI",
+      "version": null,
+      "category": "framework",
+      "confidence": "high",
+      "evidence_id": "3f186e79-df28-4fdb-bd83-5fbfea583dcc"
+    }
+  ],
+  "observation_summary": {
+    "by_kind": {
+      "direct_observation": 13
+    },
+    "by_category": {
+      "domain_registration": 1,
+      "dns_records": 1,
+      "certificate_transparency": 1,
+      "tls_configuration": 1,
+      "http_response_metadata": 1,
+      "http_security_headers": 1,
+      "browser_resources": 1,
+      "technology_fingerprint": 1,
+      "api_documentation": 1,
+      "application_source_analysis": 1,
+      "database_schema_analysis": 1,
+      "workflow_model": 1,
+      "experiment_result": 1
+    },
+    "unverified": 13
+  },
+  "architecture": {
+    "nodes": [
+      {
+        "id": "906d7eb5-caa1-4167-84f3-d7fc716d51a6",
+        "type": "domain",
+        "value": "example.test",
+        "scope_state": "authorized",
+        "zone": "public_internet"
+      },
+      {
+        "id": "eeb04402-ae7a-4cad-b398-76674ebc4804",
+        "type": "ip",
+        "value": "203.0.113.10",
+        "scope_state": "discovered",
+        "zone": "public_internet"
+      },
+      {
+        "id": "ca76cb49-4a8e-4dc0-b1f0-82cb88494ce2",
+        "type": "subdomain",
+        "value": "cdn.example.test",
+        "scope_state": "authorized",
+        "zone": "public_internet"
+      },
+      {
+        "id": "6a27b8ab-fda8-4af2-a256-18d130bd5644",
+        "type": "subdomain",
+        "value": "api.example.test",
+        "scope_state": "authorized",
+        "zone": "public_internet"
+      },
+      {
+        "id": "40e44a55-9568-4034-b89b-cc2206f52232",
+        "type": "subdomain",
+        "value": "admin.example.test",
+        "scope_state": "excluded",
+        "zone": "public_internet"
+      },
+      {
+        "id": "387fa341-7d5c-4d78-a268-0b35c7ce9a20",
+        "type": "third_party",
+        "value": "cdn.thirdparty.test",
+        "scope_state": "discovered",
+        "zone": "external_third_party"
+      },
+      {
+        "id": "5442d31a-0e0b-4654-b8b2-d96e0dd10ae6",
+        "type": "application_server",
+        "value": "synthetic-shop-app",
+        "scope_state": "discovered",
+        "zone": "application"
+      }
+    ],
+    "edges": [
+      {
+        "id": "035bcbce-ea54-4947-b8d7-84fa7da30b32",
+        "source": "906d7eb5-caa1-4167-84f3-d7fc716d51a6",
+        "target": "eeb04402-ae7a-4cad-b398-76674ebc4804",
+        "relation": "resolves_to",
+        "evidence_id": "51126bd3-04d6-4d17-bc67-1bbb38551858",
+        "confidence": "high",
+        "crosses_trust_boundary": false
+      },
+      {
+        "id": "e83ff4e8-d169-4190-b2ea-2df571bf8d04",
+        "source": "906d7eb5-caa1-4167-84f3-d7fc716d51a6",
+        "target": "ca76cb49-4a8e-4dc0-b1f0-82cb88494ce2",
+        "relation": "aliases",
+        "evidence_id": "51126bd3-04d6-4d17-bc67-1bbb38551858",
+        "confidence": "high",
+        "crosses_trust_boundary": false
+      },
+      {
+        "id": "4739e4f8-c91b-43da-a8ae-4cb27e1eae49",
+        "source": "906d7eb5-caa1-4167-84f3-d7fc716d51a6",
+        "target": "387fa341-7d5c-4d78-a268-0b35c7ce9a20",
+        "relation": "references",
+        "evidence_id": "b48a1e51-d423-4bb4-8eec-c2d29f086588",
+        "confidence": "high",
+        "crosses_trust_boundary": true
+      }
+    ],
+    "trust_boundaries": [
+      {
+        "from_zone": "public_internet",
+        "to_zone": "external_third_party",
+        "edge_id": "4739e4f8-c91b-43da-a8ae-4cb27e1eae49",
+        "evidence_id": "b48a1e51-d423-4bb4-8eec-c2d29f086588"
+      }
+    ],
+    "zones": {
+      "public_internet": [
+        "906d7eb5-caa1-4167-84f3-d7fc716d51a6",
+        "eeb04402-ae7a-4cad-b398-76674ebc4804",
+        "ca76cb49-4a8e-4dc0-b1f0-82cb88494ce2",
+        "6a27b8ab-fda8-4af2-a256-18d130bd5644",
+        "40e44a55-9568-4034-b89b-cc2206f52232"
+      ],
+      "external_third_party": [
+        "387fa341-7d5c-4d78-a268-0b35c7ce9a20"
+      ],
+      "application": [
+        "5442d31a-0e0b-4654-b8b2-d96e0dd10ae6"
+      ]
+    },
+    "stats": {
+      "nodes": 7,
+      "edges": 3,
+      "weakly_connected_components": 4
+    }
+  },
+  "application_routes": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "auth_required": null,
+      "evidence_id": "3f186e79-df28-4fdb-bd83-5fbfea583dcc"
+    },
+    {
+      "method": "GET",
+      "path": "/orders/{order_id}",
+      "auth_required": true,
+      "evidence_id": "3f186e79-df28-4fdb-bd83-5fbfea583dcc"
+    },
+    {
+      "method": "POST",
+      "path": "/orders/{order_id}/cancel",
+      "auth_required": null,
+      "evidence_id": "3f186e79-df28-4fdb-bd83-5fbfea583dcc"
+    },
+    {
+      "method": "POST",
+      "path": "/checkout",
+      "auth_required": true,
+      "evidence_id": "3f186e79-df28-4fdb-bd83-5fbfea583dcc"
+    },
+    {
+      "method": "DELETE",
+      "path": "/users/{user_id}",
+      "auth_required": null,
+      "evidence_id": "3f186e79-df28-4fdb-bd83-5fbfea583dcc"
+    }
+  ],
+  "api_endpoints": [
+    {
+      "method": "GET",
+      "path": "/orders/{order_id}",
+      "documented": true,
+      "evidence_id": "e6168f95-baf2-4fcc-9b48-437da668b07d"
+    },
+    {
+      "method": "POST",
+      "path": "/checkout",
+      "documented": true,
+      "evidence_id": "e6168f95-baf2-4fcc-9b48-437da668b07d"
+    }
+  ],
+  "databases": [
+    {
+      "name": "shop",
+      "technology": "postgresql",
+      "technology_confidence": "high",
+      "tables": [
+        {
+          "name": "users",
+          "sensitivity": "restricted"
+        },
+        {
+          "name": "orders",
+          "sensitivity": "internal"
+        },
+        {
+          "name": "order_items",
+          "sensitivity": "internal"
+        }
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "37582132-acab-4d60-aad4-1bcc0012bab9",
+      "category": "data_ownership",
+      "title": "Object access on GET /orders/{order_id} may not verify record ownership",
+      "confidence": "low",
+      "status": "experiment_planned",
+      "supporting_evidence_ids": [
+        "3f186e79-df28-4fdb-bd83-5fbfea583dcc"
+      ],
+      "missing_evidence": [
+        "Handler source",
+        "Authorization policy"
+      ],
+      "strategy": "rule",
+      "outcome": null,
+      "contradicting_evidence_ids": [],
+      "invariant_id": "fbee341a-9e46-4ede-988d-76f3beee5fc7"
+    },
+    {
+      "id": "9bbdc028-005c-47a4-90df-06d441d51549",
+      "category": "application_state_transitions",
+      "title": "Workflow route /orders/{order_id} may allow out-of-order state transitions",
+      "confidence": "low",
+      "status": "open",
+      "supporting_evidence_ids": [
+        "3f186e79-df28-4fdb-bd83-5fbfea583dcc"
+      ],
+      "missing_evidence": [
+        "State machine definition",
+        "Server-side transition checks"
+      ],
+      "strategy": "rule",
+      "outcome": null,
+      "contradicting_evidence_ids": [],
+      "invariant_id": null
+    },
+    {
+      "id": "2f9ff766-397b-481a-9c37-c9d89bf21b57",
+      "category": "authentication_authorization_boundary",
+      "title": "State-changing route POST /orders/{order_id}/cancel may lack an authentication check",
+      "confidence": "low",
+      "status": "open",
+      "supporting_evidence_ids": [
+        "3f186e79-df28-4fdb-bd83-5fbfea583dcc"
+      ],
+      "missing_evidence": [
+        "Middleware/gateway configuration",
+        "Runtime behaviour in an authorized test environment"
+      ],
+      "strategy": "rule",
+      "outcome": null,
+      "contradicting_evidence_ids": [],
+      "invariant_id": "42d244e1-333d-468e-8d37-92c91a14494e"
+    },
+    {
+      "id": "b0b919ca-6a63-4e20-8f2a-c60818489489",
+      "category": "data_ownership",
+      "title": "Object access on POST /orders/{order_id}/cancel may not verify record ownership",
+      "confidence": "low",
+      "status": "open",
+      "supporting_evidence_ids": [
+        "3f186e79-df28-4fdb-bd83-5fbfea583dcc"
+      ],
+      "missing_evidence": [
+        "Handler source",
+        "Authorization policy"
+      ],
+      "strategy": "rule",
+      "outcome": null,
+      "contradicting_evidence_ids": [],
+      "invariant_id": "c7af476f-b25a-4480-9984-417bb90a6a1c"
+    },
+    {
+      "id": "eef1ebd1-423b-4f6b-b038-5b2b2cc02772",
+      "category": "application_state_transitions",
+      "title": "Workflow route /orders/{order_id}/cancel may allow out-of-order state transitions",
+      "confidence": "low",
+      "status": "open",
+      "supporting_evidence_ids": [
+        "3f186e79-df28-4fdb-bd83-5fbfea583dcc"
+      ],
+      "missing_evidence": [
+        "State machine definition",
+        "Server-side transition checks"
+      ],
+      "strategy": "rule",
+      "outcome": null,
+      "contradicting_evidence_ids": [],
+      "invariant_id": null
+    },
+    {
+      "id": "e4d30576-e18e-4035-ab52-43721c29f531",
+      "category": "application_state_transitions",
+      "title": "Workflow route /checkout may allow out-of-order state transitions",
+      "confidence": "low",
+      "status": "open",
+      "supporting_evidence_ids": [
+        "3f186e79-df28-4fdb-bd83-5fbfea583dcc"
+      ],
+      "missing_evidence": [
+        "State machine definition",
+        "Server-side transition checks"
+      ],
+      "strategy": "rule",
+      "outcome": null,
+      "contradicting_evidence_ids": [],
+      "invariant_id": null
+    },
+    {
+      "id": "5ed2d88a-a0ad-409f-84c9-80eb5f3682ff",
+      "category": "authentication_authorization_boundary",
+      "title": "State-changing route DELETE /users/{user_id} may lack an authentication check",
+      "confidence": "low",
+      "status": "open",
+      "supporting_evidence_ids": [
+        "3f186e79-df28-4fdb-bd83-5fbfea583dcc"
+      ],
+      "missing_evidence": [
+        "Middleware/gateway configuration",
+        "Runtime behaviour in an authorized test environment"
+      ],
+      "strategy": "rule",
+      "outcome": null,
+      "contradicting_evidence_ids": [],
+      "invariant_id": "c17f3e27-22e3-468d-b5fc-b8165fa290b5"
+    },
+    {
+      "id": "d19a0374-5072-40f7-b5c4-f01fdbfe67fd",
+      "category": "data_ownership",
+      "title": "Object access on DELETE /users/{user_id} may not verify record ownership",
+      "confidence": "low",
+      "status": "open",
+      "supporting_evidence_ids": [
+        "3f186e79-df28-4fdb-bd83-5fbfea583dcc"
+      ],
+      "missing_evidence": [
+        "Handler source",
+        "Authorization policy"
+      ],
+      "strategy": "rule",
+      "outcome": null,
+      "contradicting_evidence_ids": [],
+      "invariant_id": "0439e7c3-dc7c-483e-bdcd-e9d87552891c"
+    },
+    {
+      "id": "e4ed86c8-e6de-46f3-be96-035fb53ab076",
+      "category": "data_ownership",
+      "title": "Table orders is owner-scoped via user_id; queries may not always filter by owner",
+      "confidence": "low",
+      "status": "open",
+      "supporting_evidence_ids": [
+        "1a9be6f6-6034-476b-96bb-8b03cb96601b"
+      ],
+      "missing_evidence": [
+        "Data-access layer code",
+        "Row-level security policies"
+      ],
+      "strategy": "rule",
+      "outcome": null,
+      "contradicting_evidence_ids": [],
+      "invariant_id": null
+    },
+    {
+      "id": "856cc1dc-86f0-43e8-891a-dfcb45656ff6",
+      "category": "third_party_dependencies",
+      "title": "nginx 1.18.0 exposed in responses may have published advisories",
+      "confidence": "low",
+      "status": "open",
+      "supporting_evidence_ids": [
+        "9f61f0f9-8b22-486a-88fb-87fa726e8a2c"
+      ],
+      "missing_evidence": [
+        "Actual installed version",
+        "Vendor advisory mapping"
+      ],
+      "strategy": "rule",
+      "outcome": null,
+      "contradicting_evidence_ids": [],
+      "invariant_id": null
+    },
+    {
+      "id": "7c59ffb4-684d-41ad-8c8e-6bffa847f187",
+      "category": "third_party_dependencies",
+      "title": "Third-party scripts without integrity checks: cdn.thirdparty.test",
+      "confidence": "medium",
+      "status": "open",
+      "supporting_evidence_ids": [
+        "b48a1e51-d423-4bb4-8eec-c2d29f086588"
+      ],
+      "missing_evidence": [
+        "Which pages load these scripts",
+        "Data exposed to those pages"
+      ],
+      "strategy": "rule",
+      "outcome": null,
+      "contradicting_evidence_ids": [],
+      "invariant_id": null
+    },
+    {
+      "id": "196ba499-4257-4c77-99f3-2fe09bc93ab5",
+      "category": "protocol_interpretation_differences",
+      "title": "Proxy layer and origin both visible; they may parse requests differently",
+      "confidence": "low",
+      "status": "open",
+      "supporting_evidence_ids": [
+        "4b25f9f9-b00e-4ef4-8fed-1cacc6d94a05"
+      ],
+      "missing_evidence": [
+        "Proxy and origin configuration",
+        "Request normalisation settings"
+      ],
+      "strategy": "rule",
+      "outcome": null,
+      "contradicting_evidence_ids": [],
+      "invariant_id": null
+    },
+    {
+      "id": "6d5ddc4f-d7c2-4857-9f3d-13c549e99ded",
+      "category": "architectural_inconsistencies",
+      "title": "3 source routes do not appear in the public API description",
+      "confidence": "low",
+      "status": "open",
+      "supporting_evidence_ids": [
+        "3f186e79-df28-4fdb-bd83-5fbfea583dcc",
+        "e6168f95-baf2-4fcc-9b48-437da668b07d"
+      ],
+      "missing_evidence": [
+        "Whether routes are internal-only",
+        "Gateway exposure rules"
+      ],
+      "strategy": "rule",
+      "outcome": null,
+      "contradicting_evidence_ids": [],
+      "invariant_id": null
+    },
+    {
+      "id": "d0e7e5e0-6bc5-4a17-a0f8-64b870b94c5f",
+      "category": "api_trust_assumptions",
+      "title": "Documented POST /checkout declares no security requirement",
+      "confidence": "low",
+      "status": "open",
+      "supporting_evidence_ids": [
+        "e6168f95-baf2-4fcc-9b48-437da668b07d"
+      ],
+      "missing_evidence": [
+        "Gateway/app enforcement"
+      ],
+      "strategy": "rule",
+      "outcome": null,
+      "contradicting_evidence_ids": [],
+      "invariant_id": null
+    },
+    {
+      "id": "863675bd-e865-4647-aeda-452588891865",
+      "category": "architectural_inconsistencies",
+      "title": "Security headers missing on GET https://example.test/: strict-transport-security, content-security-policy",
+      "confidence": "low",
+      "status": "open",
+      "supporting_evidence_ids": [
+        "b0f4f13d-92a1-4f82-897a-306848c588ae"
+      ],
+      "missing_evidence": [
+        "Edge/CDN configuration"
+      ],
+      "strategy": "configuration",
+      "outcome": null,
+      "contradicting_evidence_ids": [],
+      "invariant_id": null
+    },
+    {
+      "id": "0ba42170-a3bf-4b26-9905-60aca4cb5375",
+      "category": "authentication_authorization_boundary",
+      "title": "Operations on 'order' appear to enforce authentication inconsistently",
+      "confidence": "medium",
+      "status": "open",
+      "supporting_evidence_ids": [
+        "1a9be6f6-6034-476b-96bb-8b03cb96601b",
+        "3f186e79-df28-4fdb-bd83-5fbfea583dcc"
+      ],
+      "missing_evidence": [
+        "Handler source or middleware for the unguarded operations",
+        "Runtime behaviour with designated test accounts"
+      ],
+      "strategy": "cross_layer",
+      "outcome": null,
+      "contradicting_evidence_ids": [],
+      "invariant_id": "93383b63-84f4-4981-9a98-feb9ff18bde0"
+    },
+    {
+      "id": "2047d63a-e80f-4134-9796-e7c78ffb2e50",
+      "category": "authentication_authorization_boundary",
+      "title": "Workflow 'order lifecycle': route for created -> cancelled (POST /orders/{order_id}/cancel) shows no authentication check",
+      "confidence": "medium",
+      "status": "open",
+      "supporting_evidence_ids": [
+        "3f186e79-df28-4fdb-bd83-5fbfea583dcc",
+        "e500b7b3-62d1-44a9-b444-e66d206604bc"
+      ],
+      "missing_evidence": [
+        "Middleware/gateway policy",
+        "Runtime behaviour in a test environment"
+      ],
+      "strategy": "state_machine",
+      "outcome": null,
+      "contradicting_evidence_ids": [],
+      "invariant_id": "797f7c57-84c9-4e1a-b8f9-081771e52935"
+    },
+    {
+      "id": "38fa8520-bdd3-4165-89c2-0e9560bafc6d",
+      "category": "authentication_authorization_boundary",
+      "title": "Workflow 'order lifecycle': route for paid -> cancelled (POST /orders/{order_id}/cancel) shows no authentication check",
+      "confidence": "medium",
+      "status": "open",
+      "supporting_evidence_ids": [
+        "3f186e79-df28-4fdb-bd83-5fbfea583dcc",
+        "e500b7b3-62d1-44a9-b444-e66d206604bc"
+      ],
+      "missing_evidence": [
+        "Middleware/gateway policy",
+        "Runtime behaviour in a test environment"
+      ],
+      "strategy": "state_machine",
+      "outcome": null,
+      "contradicting_evidence_ids": [],
+      "invariant_id": "9b15e72a-2b95-4826-b2ae-7535e70f6b08"
+    },
+    {
+      "id": "0dca6298-cc6b-40f3-b82d-c291629bc6fd",
+      "category": "application_state_transitions",
+      "title": "Workflow 'order lifecycle': transition paid -> shipped has no matching route in the analysed code",
+      "confidence": "low",
+      "status": "open",
+      "supporting_evidence_ids": [
+        "e500b7b3-62d1-44a9-b444-e66d206604bc"
+      ],
+      "missing_evidence": [
+        "Where the transition is implemented"
+      ],
+      "strategy": "state_machine",
+      "outcome": null,
+      "contradicting_evidence_ids": [],
+      "invariant_id": "7b13e6a3-2bcd-4fe4-ad78-f7a65584206e"
+    },
+    {
+      "id": "7b561906-02a0-43f9-9562-152ec9af40e4",
+      "category": "application_state_transitions",
+      "title": "Workflow 'order lifecycle': POST /orders/{order_id}/cancel serves several transitions (created->cancelled, paid->cancelled)",
+      "confidence": "low",
+      "status": "open",
+      "supporting_evidence_ids": [
+        "3f186e79-df28-4fdb-bd83-5fbfea583dcc",
+        "e500b7b3-62d1-44a9-b444-e66d206604bc"
+      ],
+      "missing_evidence": [
+        "Handler source",
+        "Server-side state guard"
+      ],
+      "strategy": "state_machine",
+      "outcome": null,
+      "contradicting_evidence_ids": [],
+      "invariant_id": "797f7c57-84c9-4e1a-b8f9-081771e52935"
+    },
+    {
+      "id": "5dd25f68-7514-4f0a-ba14-6ddf988d3f63",
+      "category": "third_party_dependencies",
+      "title": "SYNTH-2026-0001: nginx 1.18.0 falls in an affected range",
+      "confidence": "low",
+      "status": "open",
+      "supporting_evidence_ids": [
+        "9f61f0f9-8b22-486a-88fb-87fa726e8a2c"
+      ],
+      "missing_evidence": [
+        "Actual installed version",
+        "Whether the advisory's preconditions apply to this deployment"
+      ],
+      "strategy": "known_vulnerability",
+      "outcome": null,
+      "contradicting_evidence_ids": [],
+      "invariant_id": null
+    },
+    {
+      "id": "2221e038-900b-4c61-8a99-0a1c27c2605e",
+      "category": "authentication_authorization_boundary",
+      "title": "POST /orders/{order_id}/cancel: authentication check no longer detected since 'Synthetic baseline (previous quarter)'",
+      "confidence": "medium",
+      "status": "open",
+      "supporting_evidence_ids": [
+        "3f186e79-df28-4fdb-bd83-5fbfea583dcc"
+      ],
+      "missing_evidence": [
+        "Change history for this handler",
+        "Middleware changes between the two versions"
+      ],
+      "strategy": "historical",
+      "outcome": null,
+      "contradicting_evidence_ids": [],
+      "invariant_id": "42d244e1-333d-468e-8d37-92c91a14494e"
+    }
+  ],
+  "invariants": [
+    {
+      "id": "fbee341a-9e46-4ede-988d-76f3beee5fc7",
+      "key": "ownership:GET /orders/{order_id}",
+      "category": "authorization_ownership",
+      "statement": "GET /orders/{order_id} must only return or change a record the caller is authorized to access.",
+      "state": "untested",
+      "result_evidence_ids": []
+    },
+    {
+      "id": "42d244e1-333d-468e-8d37-92c91a14494e",
+      "key": "auth.required:POST /orders/{order_id}/cancel",
+      "category": "authentication",
+      "statement": "POST /orders/{order_id}/cancel must only succeed for an authenticated caller.",
+      "state": "untested",
+      "result_evidence_ids": []
+    },
+    {
+      "id": "c7af476f-b25a-4480-9984-417bb90a6a1c",
+      "key": "ownership:POST /orders/{order_id}/cancel",
+      "category": "authorization_ownership",
+      "statement": "POST /orders/{order_id}/cancel must only return or change a record the caller is authorized to access.",
+      "state": "untested",
+      "result_evidence_ids": []
+    },
+    {
+      "id": "93383b63-84f4-4981-9a98-feb9ff18bde0",
+      "key": "consistency:order",
+      "category": "consistency",
+      "statement": "Every operation on 'order' enforces the same authentication and ownership rules.",
+      "state": "untested",
+      "result_evidence_ids": []
+    },
+    {
+      "id": "aeae0dcd-e366-4231-815e-b6257179ee51",
+      "key": "auth.required:POST /checkout",
+      "category": "authentication",
+      "statement": "POST /checkout must only succeed for an authenticated caller.",
+      "state": "untested",
+      "result_evidence_ids": []
+    },
+    {
+      "id": "c17f3e27-22e3-468d-b5fc-b8165fa290b5",
+      "key": "auth.required:DELETE /users/{user_id}",
+      "category": "authentication",
+      "statement": "DELETE /users/{user_id} must only succeed for an authenticated caller.",
+      "state": "untested",
+      "result_evidence_ids": []
+    },
+    {
+      "id": "0439e7c3-dc7c-483e-bdcd-e9d87552891c",
+      "key": "ownership:DELETE /users/{user_id}",
+      "category": "authorization_ownership",
+      "statement": "DELETE /users/{user_id} must only return or change a record the caller is authorized to access.",
+      "state": "untested",
+      "result_evidence_ids": []
+    },
+    {
+      "id": "4eced23c-e47a-4f65-91ed-ab3d02391be8",
+      "key": "exposure:shop.users",
+      "category": "data_exposure",
+      "statement": "Data from table users (restricted) is never returned to a caller who is not entitled to it.",
+      "state": "untested",
+      "result_evidence_ids": []
+    },
+    {
+      "id": "797f7c57-84c9-4e1a-b8f9-081771e52935",
+      "key": "transition:order lifecycle:created->cancelled",
+      "category": "state_machine",
+      "statement": "In workflow 'order lifecycle', 'cancelled' is only entered from 'created', through POST /orders/{order_id}/cancel, by an authorized caller.",
+      "state": "untested",
+      "result_evidence_ids": []
+    },
+    {
+      "id": "9b15e72a-2b95-4826-b2ae-7535e70f6b08",
+      "key": "transition:order lifecycle:paid->cancelled",
+      "category": "state_machine",
+      "statement": "In workflow 'order lifecycle', 'cancelled' is only entered from 'paid', through POST /orders/{order_id}/cancel, by an authorized caller.",
+      "state": "untested",
+      "result_evidence_ids": []
+    },
+    {
+      "id": "612d5025-61e8-425c-a90f-fa6481b4ce28",
+      "key": "transition:order lifecycle:created->paid",
+      "category": "state_machine",
+      "statement": "In workflow 'order lifecycle', 'paid' is only entered from 'created', through POST /checkout, by an authorized caller.",
+      "state": "untested",
+      "result_evidence_ids": []
+    },
+    {
+      "id": "7b13e6a3-2bcd-4fe4-ad78-f7a65584206e",
+      "key": "transition:order lifecycle:paid->shipped",
+      "category": "state_machine",
+      "statement": "In workflow 'order lifecycle', 'shipped' is only entered from 'paid', through POST /orders/{order_id}/ship, by an authorized caller.",
+      "state": "untested",
+      "result_evidence_ids": []
+    }
+  ],
+  "metrics": {
+    "assessments": 1,
+    "findings": {
+      "reported": 1,
+      "by_classification": {
+        "confirmed_vulnerability": 0,
+        "potential_vulnerability": 1,
+        "informational_observation": 0,
+        "false_positive": 0,
+        "insufficient_evidence": 0
+      },
+      "confirmed": 0,
+      "false_positive": 0,
+      "confirmed_rate": 0.0,
+      "false_positive_rate": 0.0
+    },
+    "hypotheses": {
+      "total": 22,
+      "resolved": 0,
+      "resolved_rate": 0.0,
+      "by_outcome": {
+        "confirmed": 0,
+        "disproven": 0,
+        "inconclusive": 0
+      }
+    },
+    "by_strategy": {
+      "rule": {
+        "hypotheses": 14,
+        "resolved": 0,
+        "confirmed": 0,
+        "disproven": 0,
+        "inconclusive": 0,
+        "findings": 1,
+        "confirmed_findings": 0
+      },
+      "configuration": {
+        "hypotheses": 1,
+        "resolved": 0,
+        "confirmed": 0,
+        "disproven": 0,
+        "inconclusive": 0,
+        "findings": 0,
+        "confirmed_findings": 0
+      },
+      "cross_layer": {
+        "hypotheses": 1,
+        "resolved": 0,
+        "confirmed": 0,
+        "disproven": 0,
+        "inconclusive": 0,
+        "findings": 0,
+        "confirmed_findings": 0
+      },
+      "state_machine": {
+        "hypotheses": 4,
+        "resolved": 0,
+        "confirmed": 0,
+        "disproven": 0,
+        "inconclusive": 0,
+        "findings": 0,
+        "confirmed_findings": 0
+      },
+      "known_vulnerability": {
+        "hypotheses": 1,
+        "resolved": 0,
+        "confirmed": 0,
+        "disproven": 0,
+        "inconclusive": 0,
+        "findings": 0,
+        "confirmed_findings": 0
+      },
+      "historical": {
+        "hypotheses": 1,
+        "resolved": 0,
+        "confirmed": 0,
+        "disproven": 0,
+        "inconclusive": 0,
+        "findings": 0,
+        "confirmed_findings": 0
+      }
+    },
+    "invariants": {
+      "total": 12,
+      "by_state": {
+        "untested": 12,
+        "holds": 0,
+        "violated": 0,
+        "inconclusive": 0
+      },
+      "coverage": 0.0,
+      "by_category": {
+        "authorization_ownership": {
+          "total": 3,
+          "tested": 0,
+          "holds": 0,
+          "violated": 0,
+          "inconclusive": 0
+        },
+        "authentication": {
+          "total": 3,
+          "tested": 0,
+          "holds": 0,
+          "violated": 0,
+          "inconclusive": 0
+        },
+        "consistency": {
+          "total": 1,
+          "tested": 0,
+          "holds": 0,
+          "violated": 0,
+          "inconclusive": 0
+        },
+        "data_exposure": {
+          "total": 1,
+          "tested": 0,
+          "holds": 0,
+          "violated": 0,
+          "inconclusive": 0
+        },
+        "state_machine": {
+          "total": 4,
+          "tested": 0,
+          "holds": 0,
+          "violated": 0,
+          "inconclusive": 0
+        }
+      }
+    },
+    "efficiency": {
+      "duplicates_eliminated": 0,
+      "median_hours_hypothesis_to_confirmation": null,
+      "assessment_hours_per_confirmed_finding": null
+    }
+  },
+  "experiments": [
+    {
+      "id": "f787ebaa-d17c-41a6-9d62-de31394b6be3",
+      "experiment_type": "access_differential",
+      "status": "draft",
+      "approved_by": null,
+      "result": {}
+    },
+    {
+      "id": "d1db1a8f-8b6c-4a47-acec-a62f7409797b",
+      "experiment_type": "access_differential",
+      "status": "draft",
+      "approved_by": null,
+      "result": {}
+    },
+    {
+      "id": "49268562-e230-43ee-8765-2e575aa1003c",
+      "experiment_type": "header_review",
+      "status": "completed",
+      "approved_by": "20ba0899-c75a-4d89-b3ca-1d90b1d16200",
+      "result": {
+        "requests": 1,
+        "present": {
+          "x-frame-options": "DENY"
+        },
+        "absent": [
+          "content-security-policy"
+        ],
+        "evidence_id": "b122bcc0-bac1-4688-bba5-4cf0b07fcd66"
+      }
+    }
+  ],
+  "findings": {
+    "confirmed_vulnerability": [],
+    "potential_vulnerability": [
+      {
+        "id": "32fb8ec9-deae-4848-aa54-a1bc94501e92",
+        "title": "CSP header not observed",
+        "classification": "potential_vulnerability",
+        "severity": "low",
+        "evidence_ids": [
+          "b122bcc0-bac1-4688-bba5-4cf0b07fcd66"
+        ],
+        "rationale": "",
+        "hypothesis_id": "37582132-acab-4d60-aad4-1bcc0012bab9"
+      }
+    ],
+    "informational_observation": [],
+    "false_positive": [],
+    "insufficient_evidence": []
+  },
+  "unknowns": [],
+  "evidence_count": 13
+}

@@ -1,0 +1,67 @@
+Screen { layers: base overlay; }
+#topbar { height: 1; background: $primary-darken-2; color: $text; padding: 0 1; dock: top; }
+#shell { height: 1fr; }
+#sidebar { width: 26; border-right: solid $primary-darken-1; background: $surface; }
+#sidebar OptionList { height: 1fr; background: $surface; border: none; }
+#views { width: 1fr; height: 1fr; }
+.w-medium #sidebar, .w-narrow #sidebar { display: none; }
+.w-medium #sidebar.-open, .w-narrow #sidebar.-open { display: block; layer: overlay; dock: left; width: 30; height: 100%; border-right: heavy $accent; }
+.w-narrow #sidebar.-open { width: 80%; }
+
+DataView { height: 1fr; padding: 0 1; }
+.view-title { text-style: bold; color: $accent; height: 1; }
+.view-notice { color: $text-muted; text-style: italic; margin-bottom: 1; }
+.h-short .view-notice { display: none; }
+.status { height: auto; color: $text-muted; }
+.md > Input { margin: 0; height: 1; border: none; padding: 0 1; background: $boost; }
+.md > Input:focus { background: $primary-darken-1; }
+.md .body { height: 1fr; layout: horizontal; }
+#table-wrap { width: 3fr; height: 100%; }
+#detail-pane { width: 2fr; height: 100%; border-left: solid $primary-darken-1; padding: 0 1; }
+#table { height: 1fr; }
+.w-medium .md .body, .w-narrow .md .body { layout: vertical; }
+.w-medium #table-wrap, .w-narrow #table-wrap { width: 100%; height: 2fr; }
+.w-medium #detail-pane { width: 100%; height: 3fr; border-left: none; border-top: solid $primary-darken-1; }
+.w-narrow .md #detail-pane { display: none; width: 100%; border-left: none; }
+.w-narrow .md.-detail-open #detail-pane { display: block; height: 100%; }
+.w-narrow .md.-detail-open #table-wrap { display: none; }
+
+.panel { border: round $primary-darken-1; padding: 0 1; margin-bottom: 1; height: auto; }
+.panel-title { text-style: bold; color: $accent; }
+.cards { layout: grid; grid-size: 3; grid-gutter: 1; height: auto; margin-bottom: 1; }
+.w-medium .cards { grid-size: 2; }
+.w-narrow .cards { grid-size: 1; }
+.card { border: round $primary-darken-1; padding: 0 1; height: 4; }
+.card .num { text-style: bold; color: $success; }
+
+ModalScreen { align: center middle; background: $background 60%; }
+.dialog { width: 90%; max-width: 100; height: auto; max-height: 92%; border: heavy $accent; background: $surface; padding: 1 2; }
+.dialog.wide { max-width: 140; width: 96%; height: 92%; }
+.dialog.danger { border: heavy $error; }
+.dialog-title { text-style: bold; margin-bottom: 1; }
+.dialog-intro { margin-bottom: 1; color: $text-muted; }
+.field-label { margin-top: 1; text-style: bold; }
+.field-hint { color: $text-muted; text-style: italic; }
+.field-error { color: $error; }
+.form-error { color: $error; }
+.field-area { height: 6; }
+.field-checks { height: auto; max-height: 10; }
+.dialog-buttons { height: auto; margin-top: 1; align-horizontal: right; }
+.dialog-buttons Button { margin-left: 1; }
+.w-narrow .dialog { width: 100%; max-height: 100%; height: 100%; }
+
+LoginScreen { align: center middle; }
+#login-box { width: 60; max-width: 96%; height: auto; border: heavy $accent; padding: 1 2; }
+.w-narrow #login-box { width: 100%; border: none; }
+#login-msg { height: auto; margin-top: 1; }
+
+OperationsScreen { background: $background; }
+OperationsScreen TabPane { padding: 0 1; }
+OperationsScreen .pane { height: 1fr; }
+OperationsScreen .result { margin-top: 1; height: auto; }
+.row-buttons { height: auto; margin-top: 1; }
+.row-buttons Button { margin-right: 1; }
+.w-narrow .row-buttons { layout: vertical; }
+Tree { height: 1fr; }
+
+#asel { margin: 0; }
